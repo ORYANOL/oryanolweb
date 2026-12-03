@@ -6,26 +6,39 @@ import URLCleaner from '../components/URLCleaner';
 import FuelEVTracker from '../components/FuelEVTracker';
 import ChargeCheck from '../components/ChargeCheck';
 import BarcodeScanner from '../components/BarcodeScanner';
+import DeskControl from '../components/DeskControl';
 import '../styles/IOWebTools.css';
+
+// Tools with their own accent colour (defined in IOWebTools.css as .accent-<id>):
+// ChargeCheck, Fuel Calculator and IKEA Desk Control. Everything else keeps the site colours.
+// accent: false   -> keep the site's default accent (red in light mode, pink in dark mode).
+// recolor: false  -> only recolour the page chrome; the tool keeps the site accent inside
+//                    (IKEA Desk Control uses it for Stop and Delete).
+// disabled: true  -> shown greyed out and not selectable; the component stays imported.
+const accentClass = (tool) => (tool.accent === false ? '' : `accent-${tool.id}`);
+const recolorClass = (tool) => (tool.accent === false || tool.recolor === false ? '' : 'tool-recolor');
 
 const toolsList = [
     {
         id: 'url-cleaner',
         title: 'URL Cleaner',
         icon: 'fas fa-link',
-        component: URLCleaner
+        component: URLCleaner,
+        accent: false
     },
     {
         id: 'barcode-food-scanner',
         title: 'Barcode & Food Scanner',
         icon: 'fas fa-barcode',
-        component: BarcodeScanner
+        component: BarcodeScanner,
+        accent: false
     },
     {
         id: 'password-generator',
         title: 'Password Generator',
         icon: 'fas fa-key',
-        component: PasswordGenerator
+        component: PasswordGenerator,
+        accent: false
     },
     {
         id: 'fuel-calculator',
@@ -37,13 +50,22 @@ const toolsList = [
         id: 'fe-tracker',
         title: 'Fuel & Charger finder',
         icon: 'fas fa-map-marked-alt',
-        component: FuelEVTracker
+        component: FuelEVTracker,
+        accent: false,
+        disabled: true // needs a fuel price API key; re-enable by removing this line
     },
     {
         id: 'chargecheck',
         title: 'ChargeCheck',
         icon: 'fas fa-bolt',
         component: ChargeCheck
+    },
+    {
+        id: 'desk-control',
+        title: 'IKEA Desk Control',
+        icon: 'fas fa-up-down',
+        component: DeskControl,
+        recolor: false
     },
 ];
 
@@ -117,11 +139,13 @@ const IOWebTools = () => {
                     {toolsList.map(tool => (
                         <button
                             key={tool.id}
-                            className={`tool-nav-btn ${activeToolId === tool.id ? 'active' : ''}`}
+                            className={`tool-nav-btn ${accentClass(tool)} ${activeToolId === tool.id ? 'active' : ''} ${tool.disabled ? 'is-disabled' : ''}`}
                             onClick={() => setActiveToolId(tool.id)}
+                            disabled={tool.disabled}
                         >
                             <i className={tool.icon}></i>
                             <span>{tool.title}</span>
+                            {tool.disabled && <small className="tool-soon-tag">Soon</small>}
                         </button>
                     ))}
                 </aside>
@@ -129,7 +153,7 @@ const IOWebTools = () => {
                 {/* Main Content Area */}
                 <main className="tool-content-area" id="active-tool-content">
                     {ActiveComponent ? (
-                        <div className="active-tool-container fade-in" key={activeTool.id}>
+                        <div className={`active-tool-container fade-in ${accentClass(activeTool)} ${recolorClass(activeTool)}`} key={activeTool.id}>
                             <h2 className="tool-title">
                                 <i className={activeTool.icon}></i> {activeTool.title}
                             </h2>
@@ -152,7 +176,7 @@ const IOWebTools = () => {
                 <div className="floating-switcher-wrapper">
                     <button
                         type="button"
-                        className="floating-switcher-pill"
+                        className={`floating-switcher-pill ${accentClass(activeTool)}`}
                         onClick={() => setIsSwitcherOpen(true)}
                         aria-label={`Current tool: ${activeTool.title}. Tap to switch tools.`}
                     >
@@ -207,13 +231,15 @@ const IOWebTools = () => {
                             <button
                                 key={tool.id}
                                 type="button"
-                                className={`sheet-tool-btn ${isSelected ? 'active' : ''}`}
+                                className={`sheet-tool-btn ${accentClass(tool)} ${isSelected ? 'active' : ''} ${tool.disabled ? 'is-disabled' : ''}`}
                                 onClick={() => handleSelectTool(tool.id)}
+                                disabled={tool.disabled}
                             >
                                 <div className="sheet-tool-icon-wrapper">
                                     <i className={tool.icon}></i>
                                 </div>
                                 <span className="sheet-tool-name">{tool.title}</span>
+                                {tool.disabled && <small className="tool-soon-tag">Soon</small>}
                                 {isSelected && (
                                     <span className="sheet-selected-mark">
                                         <i className="fas fa-check"></i>

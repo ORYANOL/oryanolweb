@@ -47,7 +47,7 @@
 .fuel-calculator-container .number-input:focus {
     outline: none;
     border-color: var(--tertiary-color);
-    box-shadow: 0 0 0 2px rgba(199, 22, 21, 0.2);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tertiary-color) 20%, transparent);
 }
 
 .dark-theme .fuel-calculator-container .number-input {
@@ -102,8 +102,17 @@
     opacity: 1;
 }
 
-.dark-theme .fuel-calculator-container .toggle-slider::after {
-    color: var(--secondary-color);
+/* "mi" uses the tool accent; the dark theme gets a dark track so it stays readable */
+.fuel-calculator-container .toggle-slider::after {
+    color: var(--tertiary-color);
+}
+
+.dark-theme .fuel-calculator-container .toggle-slider {
+    background-color: #3a3a3a;
+}
+
+.dark-theme .fuel-calculator-container .toggle-switch input:checked+.toggle-slider {
+    background-color: var(--tertiary-color);
 }
 
 /* Text for "km" */
@@ -233,4 +242,38 @@
     font-size: 16px;
     line-height: 1.6;
     opacity: 0.8;
+}
+
+/* Fuel price input: unit label sits inside the field */
+.fuel-calculator-container .price-input-wrap {
+    position: relative;
+}
+
+.fuel-calculator-container .price-input-wrap .number-input {
+    padding-right: 120px;
+}
+
+.fuel-calculator-container .price-unit {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 2.5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Cost card sits closer to the consumption card above it */
+.fuel-calculator-container .results.results-cost {
+    margin-top: 16px;
+}
+
+.fuel-calculator-container .results-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--secondary-color);
+    opacity: 0.75;
 }

@@ -11,7 +11,7 @@
 }
 
 .subtitle {
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     margin-bottom: 2.5rem;
     font-size: 1.1rem;
 }
@@ -55,7 +55,7 @@
 
 .tool-nav-btn i {
     font-size: 1.25rem;
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     transition: color 0.25s ease;
     width: 24px;
     text-align: center;
@@ -63,8 +63,8 @@
 }
 
 .tool-nav-btn:hover {
-    background-color: var(--tertiary-color);
-    border-color: var(--tertiary-color);
+    background-color: var(--tool-accent, var(--tertiary-color));
+    border-color: var(--tool-accent, var(--tertiary-color));
     color: #ffffff !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
@@ -76,15 +76,20 @@
 }
 
 .tool-nav-btn.active {
-    border-color: var(--tertiary-color);
+    border-color: var(--tool-accent, var(--tertiary-color));
     background-color: var(--quaternary-color);
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     font-weight: 700;
-    box-shadow: 0 0 14px rgba(207, 102, 121, 0.25);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 25%, transparent);
+}
+
+/* Hovering the selected tool: keep the fill so the white hover text stays readable */
+.tool-nav-btn.active:hover {
+    background-color: var(--tool-accent, var(--tertiary-color));
 }
 
 .tool-nav-btn.active i {
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
 }
 
 /* Main Content Area */
@@ -107,13 +112,13 @@
 }
 
 .active-tool-container:hover {
-    filter: drop-shadow(0 0 0.5em var(--tertiary-color));
+    filter: drop-shadow(0 0 0.5em var(--tool-accent, var(--tertiary-color)));
 }
 
 .tool-title {
     text-align: center;
     margin-bottom: 25px;
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     font-size: 1.8rem;
     display: flex;
     align-items: center;
@@ -160,7 +165,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
@@ -172,7 +177,7 @@
     opacity: 1;
     transform: translateX(-3px);
     text-decoration: none;
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
 }
 
 .view-all-tools-btn {
@@ -180,8 +185,8 @@
     align-items: center;
     gap: 6px;
     background: transparent;
-    color: var(--tertiary-color);
-    border: 1px solid var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
+    border: 1px solid var(--tool-accent, var(--tertiary-color));
     border-radius: 20px;
     padding: 5px 12px;
     font-size: 0.82rem;
@@ -191,7 +196,7 @@
 }
 
 .view-all-tools-btn:hover {
-    background: var(--tertiary-color);
+    background: var(--tool-accent, var(--tertiary-color));
     color: #ffffff;
 }
 
@@ -209,7 +214,7 @@
 
 .tools-welcome-icon {
     font-size: 2.2rem;
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     margin-bottom: 12px;
     opacity: 0.85;
 }
@@ -221,7 +226,7 @@
 }
 
 .tools-welcome-card p {
-    color: var(--tertiary-color);
+    color: var(--tool-accent, var(--tertiary-color));
     font-size: 0.95rem;
     margin: 0;
 }
@@ -330,7 +335,7 @@
         padding: 8px 16px 8px 10px;
         background-color: var(--quaternary-color);
         color: var(--secondary-color);
-        border: 1.5px solid var(--tertiary-color);
+        border: 1.5px solid var(--tool-accent, var(--tertiary-color));
         border-radius: 9999px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.15);
         cursor: pointer;
@@ -343,18 +348,18 @@
     .floating-switcher-pill:hover,
     .floating-switcher-pill:active {
         transform: translateY(-2px) scale(1.03);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 14px rgba(207, 102, 121, 0.35);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 14px color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 35%, transparent);
     }
 
     .pill-tool-badge {
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background-color: rgba(207, 102, 121, 0.15);
+        background-color: color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 15%, transparent);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--tertiary-color);
+        color: var(--tool-accent, var(--tertiary-color));
         font-size: 0.95rem;
         flex-shrink: 0;
     }
@@ -374,7 +379,7 @@
         gap: 4px;
         font-size: 0.78rem;
         font-weight: 700;
-        background-color: var(--tertiary-color);
+        background-color: var(--tool-accent, var(--tertiary-color));
         color: #ffffff;
         padding: 4px 9px;
         border-radius: 12px;
@@ -413,7 +418,7 @@
         right: 0;
         bottom: 0;
         background-color: var(--quaternary-color);
-        border-top: 2px solid var(--tertiary-color);
+        border-top: 2px solid var(--tool-accent, var(--tertiary-color));
         border-radius: 22px 22px 0 0;
         padding: 12px 18px 24px;
         padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -458,7 +463,7 @@
 
     .sheet-header-icon {
         font-size: 1.3rem;
-        color: var(--tertiary-color);
+        color: var(--tool-accent, var(--tertiary-color));
     }
 
     .sheet-title {
@@ -470,7 +475,7 @@
 
     .sheet-subtitle {
         font-size: 0.8rem;
-        color: var(--tertiary-color);
+        color: var(--tool-accent, var(--tertiary-color));
         opacity: 0.85;
     }
 
@@ -518,14 +523,14 @@
     .sheet-tool-btn:hover,
     .sheet-tool-btn:active {
         background-color: rgba(128, 128, 128, 0.15);
-        border-color: var(--tertiary-color);
+        border-color: var(--tool-accent, var(--tertiary-color));
         transform: translateY(-1px);
     }
 
     .sheet-tool-btn.active {
-        border-color: var(--tertiary-color);
-        background-color: rgba(207, 102, 121, 0.12);
-        box-shadow: 0 0 12px rgba(207, 102, 121, 0.2);
+        border-color: var(--tool-accent, var(--tertiary-color));
+        background-color: color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 12%, transparent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 20%, transparent);
     }
 
     .sheet-tool-icon-wrapper {
@@ -536,7 +541,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--tertiary-color);
+        color: var(--tool-accent, var(--tertiary-color));
         font-size: 1.1rem;
         flex-shrink: 0;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
@@ -554,7 +559,7 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background-color: var(--tertiary-color);
+        background-color: var(--tool-accent, var(--tertiary-color));
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -583,8 +588,8 @@
         margin-top: 14px;
         padding: 11px 14px;
         background-color: rgba(128, 128, 128, 0.08);
-        color: var(--tertiary-color);
-        border: 1.5px dashed var(--tertiary-color);
+        color: var(--tool-accent, var(--tertiary-color));
+        border: 1.5px dashed var(--tool-accent, var(--tertiary-color));
         border-radius: 12px;
         font-size: 0.88rem;
         font-weight: 600;
@@ -594,7 +599,7 @@
 
     .sheet-overview-btn:hover,
     .sheet-overview-btn:active {
-        background-color: rgba(207, 102, 121, 0.15);
+        background-color: color-mix(in srgb, var(--tool-accent, var(--tool-accent, var(--tertiary-color))) 15%, transparent);
     }
 
     .tool-content-area {
@@ -625,5 +630,81 @@
     .active-tool-container {
         padding: 14px 6px;
         border-radius: 12px;
+    }
+}
+/* ==========================================================================
+   Per-tool accent colours
+   Only three tools have their own colour: ChargeCheck (electric blue), Fuel Calculator
+   (orange) and IKEA Desk Control (IKEA yellow). All other tools keep the site colours.
+   Each sets --tool-accent (light and dark values, same contrast as the site accent).
+   Page chrome (nav, title, switcher) reads it directly. Tools marked .tool-recolor also
+   take it as --tertiary-color, so everything inside them that already uses the site
+   accent follows, with no change to the tool's own CSS.
+   ========================================================================== */
+.active-tool-container.tool-recolor {
+    --tertiary-color: var(--tool-accent);
+}
+
+.accent-chargecheck { --tool-accent: #086c97; }
+.accent-fuel-calculator { --tool-accent: #aa470e; }
+.accent-desk-control { --tool-accent: #80600a; }
+
+.dark-theme .accent-chargecheck { --tool-accent: #3198c3; }
+.dark-theme .accent-fuel-calculator { --tool-accent: #cb7a4b; }
+.dark-theme .accent-desk-control { --tool-accent: #ffda1a; }
+
+/* IKEA Desk Control in dark mode: yellow needs dark text where the page chrome fills with the accent */
+.dark-theme .accent-desk-control.tool-nav-btn:hover,
+.dark-theme .accent-desk-control.tool-nav-btn:hover i,
+.dark-theme .accent-desk-control.tool-nav-btn:hover span {
+    color: #1a1a1a !important;
+}
+.dark-theme .accent-desk-control .pill-switch-hint,
+.dark-theme .accent-desk-control .sheet-selected-mark {
+    color: #1a1a1a;
+}
+
+/* Tools that are switched off (shown greyed out, not selectable) */
+.tool-nav-btn.is-disabled,
+.sheet-tool-btn.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tool-nav-btn.is-disabled:hover {
+    background-color: var(--quaternary-color);
+    border-color: rgba(128, 128, 128, 0.2);
+    color: var(--secondary-color) !important;
+    transform: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tool-nav-btn.is-disabled:hover i,
+.tool-nav-btn.is-disabled:hover span {
+    color: inherit !important;
+}
+
+.sheet-tool-btn.is-disabled:hover,
+.sheet-tool-btn.is-disabled:active {
+    background-color: rgba(128, 128, 128, 0.08);
+    border-color: rgba(128, 128, 128, 0.18);
+    transform: none;
+}
+
+.tool-soon-tag {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+@media (max-width: 850px) {
+    .tool-soon-tag {
+        margin-left: 0;
     }
 }

@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Desk Control (IKEA IDÅSEN)
+   Follows the site's theme variables. Yellow is this tool's own accent: it marks
+   movement and "connected". The site accent (--tertiary-color) is kept for
+   destructive and stop actions.
+   ========================================================================== */
+
+.dc-container {
+    --dc-yellow: #ffda1a;
+    --dc-yellow-soft: rgba(255, 218, 26, 0.18);
+    --dc-on-yellow: #1a1a1a;
+    --dc-surface: rgba(128, 128, 128, 0.08);
+    --dc-line: rgba(128, 128, 128, 0.22);
+
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+.dc-container button {
+    font-family: inherit;
+}
+
+.dc-container button:focus-visible,
+.dc-container input:focus-visible {
+    outline: 2px solid var(--dc-yellow);
+    outline-offset: 2px;
+}
+
+.dc-container button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.dc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.dc-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.dc-btn-primary {
+    background-color: var(--dc-yellow);
+    color: var(--dc-on-yellow);
+    box-shadow: 0 4px 14px rgba(255, 218, 26, 0.3);
+}
+
+.dc-btn-primary:hover {
+    box-shadow: 0 6px 18px rgba(255, 218, 26, 0.45);
+}
+
+.dc-btn-ghost {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border-color: var(--dc-line);
+}
+
+.dc-btn-ghost:hover {
+    border-color: var(--dc-yellow);
+    background-color: var(--dc-yellow-soft);
+}
+
+.dc-btn-stop {
+    background-color: transparent;
+    color: var(--tertiary-color);
+    border-color: var(--tertiary-color);
+}
+
+.dc-btn-stop:hover {
+    background-color: var(--tertiary-color);
+    color: #ffffff;
+}
+
+.dc-link-btn {
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tertiary-color);
+    cursor: pointer;
+}
+
+.dc-link-btn:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Connect card
+   -------------------------------------------------------------------------- */
+.dc-connect-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 24px 20px;
+    border: 1.5px dashed var(--dc-line);
+    border-radius: 16px;
+    background-color: var(--dc-surface);
+}
+
+.dc-connect-icon {
+    align-self: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background-color: var(--dc-yellow);
+    color: var(--dc-on-yellow);
+    box-shadow: 0 6px 18px rgba(255, 218, 26, 0.3);
+}
+
+.dc-help {
+    margin: 4px 0 6px;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--secondary-color);
+    opacity: 0.8;
+}
+
+.dc-message {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--tertiary-color);
+    text-align: center;
+    word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Status
+   -------------------------------------------------------------------------- */
+.dc-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: var(--dc-surface);
+    border: 1px solid var(--dc-line);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(128, 128, 128, 0.6);
+}
+
+.dc-pill.connected .dc-dot {
+    background-color: var(--dc-yellow);
+    box-shadow: 0 0 8px var(--dc-yellow);
+}
+
+.dc-pill.demo .dc-dot {
+    background-color: var(--tertiary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Height readout
+   -------------------------------------------------------------------------- */
+.dc-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    border: 1.5px solid var(--dc-line);
+    border-radius: 18px;
+    background-color: var(--dc-surface);
+}
+
+.dc-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+}
+
+.dc-height {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.dc-height output {
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-color);
+}
+
+.dc-height span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0.6;
+}
+
+.dc-track {
+    position: relative;
+    height: 10px;
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.25);
+}
+
+.dc-fill {
+    height: 100%;
+    border-radius: 5px;
+    background-color: var(--dc-yellow);
+    transition: width 0.15s linear;
+}
+
+.dc-target {
+    position: absolute;
+    top: -4px;
+    width: 3px;
+    height: 18px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background-color: var(--secondary-color);
+}
+
+.dc-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Raise / Lower
+   -------------------------------------------------------------------------- */
+.dc-moves {
+    display: flex;
+    gap: 12px;
+}
+
+.dc-move {
+    flex: 1;
+    height: 92px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.2s ease;
+}
+
+.dc-move i {
+    font-size: 1.4rem;
+}
+
+.dc-move-up {
+    background-color: var(--dc-yellow);
+    color: var(--dc-on-yellow);
+    border: 1.5px solid var(--dc-yellow);
+    box-shadow: 0 6px 18px rgba(255, 218, 26, 0.28);
+}
+
+.dc-move-down {
+    background-color: var(--dc-surface);
+    color: var(--secondary-color);
+    border: 1.5px solid var(--dc-line);
+}
+
+.dc-move:hover {
+    opacity: 1;
+}
+
+.dc-move.held {
+    transform: scale(0.97);
+    filter: brightness(1.1);
+}
+
+.dc-move-down.held {
+    border-color: var(--dc-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Presets
+   -------------------------------------------------------------------------- */
+.dc-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dc-presets-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.dc-preset-wrap {
+    position: relative;
+    min-width: 0;
+}
+
+.dc-preset {
+    width: 100%;
+    height: 74px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background-color: var(--dc-surface);
+    color: var(--secondary-color);
+    border: 1.5px solid var(--dc-line);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.2s ease;
+}
+
+.dc-preset:hover {
+    opacity: 1;
+    border-color: var(--dc-yellow);
+    transform: translateY(-1px);
+}
+
+.dc-preset.current {
+    border-color: var(--dc-yellow);
+    background-color: var(--dc-yellow-soft);
+    box-shadow: 0 0 14px rgba(255, 218, 26, 0.25);
+}
+
+.dc-preset b {
+    font-size: 1rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dc-preset small {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+.dc-del {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    background-color: var(--tertiary-color);
+    color: #ffffff;
+    border: 2px solid var(--quaternary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Save preset row
+   -------------------------------------------------------------------------- */
+.dc-save-row {
+    display: flex;
+    gap: 8px;
+}
+
+.dc-save-row .dc-btn {
+    padding: 0 16px;
+}
+
+.dc-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--dc-line);
+    background-color: var(--dc-surface);
+    color: var(--secondary-color);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+@media (max-width: 400px) {
+    .dc-save-row {
+        flex-wrap: wrap;
+    }
+
+    .dc-input {
+        flex-basis: 100%;
+    }
+
+    .dc-save-row .dc-btn {
+        flex: 1;
+    }
+
+    .dc-height output {
+        font-size: 3.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dc-fill,
+    .dc-move,
+    .dc-preset,
+    .dc-btn {
+        transition: none;
+    }
+}
