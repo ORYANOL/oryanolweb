@@ -248,6 +248,11 @@ h4 {
     text-shadow: 0 0 5px #66CDAA, 0 0 10px rgba(102, 205, 170, 0.5);
 }
 
+.social-links a:hover .fa-stethoscope {
+    color: #12a07a;
+    text-shadow: 0 0 5px #12a07a, 0 0 10px rgba(18, 160, 122, 0.5);
+}
+
 .social-links a .fa-gear {
     animation: logo-spin infinite 20s linear;
 }

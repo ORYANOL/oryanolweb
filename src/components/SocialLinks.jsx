@@ -44,7 +44,11 @@ const SocialLinks = () => {
           <i className="fa-solid fa-gear" aria-label="Web Tools"></i>
         </Link>
       </div>
-
+      <div className="col">
+        <Link to="/olivia" title="Olivia, health guide for Benin">
+          <i className="fa-solid fa-stethoscope" aria-label="Olivia, health guide for Benin"></i>
+        </Link>
+      </div>
     </div>
   );
 };
